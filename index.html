@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Планирайте продажбите си с LeadPredictor — калкулатор за контакти, потенциални клиенти и клиенти.">
+  <title>LeadPredictor — Campaign planner</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="calculator.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="dashboard">
+    <aside>
+      <a class="brand" href="./" aria-label="LeadPredictor"><span class="brand-icon">▼</span><span><b>Lead</b>Predictor</span></a>
+      <form id="settings" class="panel settings">
+        <label><span data-i18n="language">Език</span><select id="language"><option value="bg">🇧🇬 Български</option><option value="en">🇺🇸 English</option></select></label>
+        <label><span data-i18n="currency">Валута</span><select id="currency"><option value="EUR">€ Euro</option><option value="USD">$ US Dollar</option></select></label>
+        <label><span data-i18n="start">Начало на кампанията</span><input type="date" id="start" value="2026-05-08" required></label>
+        <label><span data-i18n="end">Край на кампанията</span><input type="date" id="end" value="2026-11-04" required></label>
+        <label><span data-i18n="revenue">Целеви оборот</span><span class="money-input"><span class="symbol">€</span><input id="revenue" type="number" min="0" max="1000000000000" step="any" value="10000" required></span></label>
+        <label><span data-i18n="order">Средна стойност на поръчка</span><span class="money-input"><span class="symbol">€</span><input id="order" type="number" min="0.01" max="1000000000000" step="any" value="1000" required></span></label>
+      </form>
+    </aside>
+    <section class="workspace">
+      <header><div><p class="eyebrow" data-i18n="eyebrow">ПЛАНИРАНЕ НА ПРОДАЖБИТЕ</p><h1 data-i18n="title">От цел до резултат.</h1></div><span class="live"><i></i><span data-i18n="live">На живо</span></span></header>
+      <section class="panel overview">
+        <div class="chart-wrap"><div class="chart-heading"><h2 data-i18n="forecast">Прогноза по месеци</h2><span id="duration"></span></div><div class="legend"><span><i class="prospect-color"></i><span data-i18n="prospects">Контакти</span></span><span><i class="lead-color"></i><span data-i18n="leads">Потенциални клиенти</span></span><span><i class="customer-color"></i><span data-i18n="customers">Клиенти</span></span></div><div id="chart" role="img" aria-label="Прогноза по месеци"></div><p class="chart-note" data-i18n="cumulative">Натрупване при равномерно разпределена кампания</p></div>
+        <div class="stats" aria-live="polite" aria-describedby="card-help">
+          <article class="stat prospects"><div class="stat-heading"><h2><span class="stat-icon">▣</span><span data-i18n="prospects">Контакти</span></h2><span id="prospects-percent">100%</span></div><strong id="prospects">125</strong><div class="meter"><span id="prospects-meter"></span></div></article>
+          <article class="stat leads"><div class="stat-heading"><h2><span class="stat-icon">●</span><span data-i18n="leads">Потенциални клиенти</span></h2><span id="leads-percent">20%</span></div><strong id="leads">25</strong><div class="meter"><span id="leads-meter"></span></div></article>
+          <article class="stat customers"><div class="stat-heading"><h2><span class="stat-icon">★</span><span data-i18n="customers">Клиенти</span></h2><span id="customers-percent">8%</span></div><strong id="customers">10</strong><div class="meter"><span id="customers-meter"></span></div></article>
+        </div>
+      </section>
+      <section class="panel rates">
+        <label for="lead-rate"><span data-i18n="leadRate">Процент на отговорите от потенциални клиенти</span><output id="lead-output" for="lead-rate">40%</output></label><p class="help" id="lead-help" data-i18n="leadHelp">Какъв процент от потенциалните клиенти купуват?</p><input id="lead-rate" aria-describedby="lead-help" type="range" min="1" max="100" value="40"><div class="range-ends"><span>1%</span><span>100%</span></div>
+        <label for="prospect-rate"><span data-i18n="prospectRate">Процент на отговорите от контакти</span><output id="prospect-output" for="prospect-rate">20%</output></label><p class="help" id="prospect-help" data-i18n="prospectHelp">Какъв процент от контактите стават потенциални клиенти?</p><input id="prospect-rate" aria-describedby="prospect-help" type="range" min="1" max="100" value="20"><div class="range-ends"><span>1%</span><span>100%</span></div>
+      </section>
+      <p class="help" id="card-help" data-i18n="cardHelp">Процентите върху картите са дял от всички контакти. Контактите са базата (100%); делът на клиентите е произведението на двата процента.</p>
+      <p class="help" data-i18n="purpose">Задайте желания оборот и средната поръчка. Калкулаторът смята назад колко клиенти, потенциални клиенти и контакти са необходими при избраните проценти. Периодът разпределя целта по месеци, без да променя общия брой.</p>
+      <p id="error" role="alert"></p><footer data-i18n="note">Броят хора се закръгля нагоре. Валутата е обозначение, без превалутиране.</footer>
+    </section>
+  </main>
+</body>
+</html>
