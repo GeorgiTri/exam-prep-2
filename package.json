@@ -1,0 +1,6 @@
+{
+  "name": "lead-predictor",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": { "test": "node --test tests/calculator.test.cjs" }
+}

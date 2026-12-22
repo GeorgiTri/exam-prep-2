@@ -1,0 +1,12 @@
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+const {calculate, monthsBetween} = require('../calculator.js');
+test('matches reference: 10 customers, 25 leads, 125 prospects',()=>assert.deepEqual(calculate(10000,1000,40,20),{customers:10,leads:25,prospects:125}));
+test('100% at both stages means every prospect buys',()=>assert.deepEqual(calculate(2000,1000,100,100),{customers:2,leads:2,prospects:2}));
+test('two customers require five leads and 25 prospects at reference rates',()=>assert.deepEqual(calculate(2000,1000,40,20),{customers:2,leads:5,prospects:25}));
+test('lower conversion requires more outreach without changing revenue target',()=>{const high=calculate(10000,1000,40,20);const low=calculate(10000,1000,20,10);assert.equal(low.customers,high.customers);assert.equal(low.leads,50);assert.equal(low.prospects,500)});
+test('preserves fractional intermediate values',()=>{const result=calculate(100,30,50,50);assert.ok(Math.abs(result.customers-10/3)<1e-12);assert.ok(Math.abs(result.leads-20/3)<1e-12);assert.ok(Math.abs(result.prospects-40/3)<1e-12)});
+test('zero revenue returns zero people',()=>assert.deepEqual(calculate(0,100,40,20),{customers:0,leads:0,prospects:0}));
+test('rejects division by zero and invalid rates',()=>{for(const args of [[100,0,40,20],[100,10,0,20],[100,10,40,0],[-1,10,40,20],[100,10,101,20],[NaN,10,40,20]])assert.throws(()=>calculate(...args),RangeError)});
+test('campaign length supports partial months and year changes',()=>{assert.equal(monthsBetween('2026-05-08','2026-11-04'),6);assert.equal(monthsBetween('2026-12-15','2027-02-16'),3);assert.equal(monthsBetween('2026-05-08','2026-05-08'),1)});
+test('rejects reversed and missing dates',()=>{assert.throws(()=>monthsBetween('2026-11-04','2026-05-08'));assert.throws(()=>monthsBetween('','2026-05-08'))});
